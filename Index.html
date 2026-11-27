@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog-Ear Books – Independent Bookstore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#e9e5ff; --ink:#14123a; --blue:#2d4cff; --lemon:#ffe45c; --pink:#ff8fb1; --white:#fff;
+  --head:'Archivo Black',Impact,sans-serif; --body:'Work Sans',system-ui,sans-serif;
+  --bd:3px solid var(--ink); --shadow:5px 5px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--lemon);border-bottom:var(--bd);position:sticky;top:0;z-index:30}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{font-family:var(--head);font-size:1.4rem;text-decoration:none}
+.links{display:flex;gap:22px;list-style:none}
+.links a{font-weight:700;text-decoration:none}
+.links a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.cartBtn{background:var(--white);border:var(--bd);box-shadow:3px 3px 0 var(--ink);padding:7px 14px;font-weight:700;border-radius:8px}
+.cartBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.cartBtn b{background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:0 8px;margin-left:4px}
+.hero{padding:70px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,8vw,5.5rem)}
+.hero h1 mark{background:var(--blue);color:var(--white);padding:0 .15em;display:inline-block;transform:rotate(-2deg)}
+.hero p{margin:22px 0 28px;max-width:44ch;font-size:1.1rem}
+.btn{display:inline-block;background:var(--blue);color:var(--white);border:var(--bd);box-shadow:var(--shadow);padding:13px 26px;font-weight:700;text-decoration:none;border-radius:10px;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.stack{position:relative;height:300px}
+.spine{position:absolute;left:50%;bottom:0;width:230px;height:62px;border:var(--bd);border-radius:6px;display:flex;align-items:center;padding:0 16px;font-family:var(--head);font-size:1rem;box-shadow:var(--shadow);transition:transform .25s}
+.spine:nth-child(1){background:var(--pink);transform:translateX(-50%) rotate(-3deg)}
+.spine:nth-child(2){background:var(--lemon);bottom:62px;transform:translateX(-46%) rotate(2deg)}
+.spine:nth-child(3){background:var(--white);bottom:124px;transform:translateX(-54%) rotate(-1deg)}
+.spine:nth-child(4){background:var(--blue);color:var(--white);bottom:186px;transform:translateX(-49%) rotate(3deg)}
+.stack:hover .spine:nth-child(4){transform:translateX(-30%) rotate(8deg)}
+section{padding:60px 0}
+.title{font-size:clamp(2rem,5vw,3rem);margin-bottom:24px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.tools input{flex:1;min-width:200px;padding:11px 14px;border:var(--bd);border-radius:10px;font:inherit;background:var(--white)}
+.chip{background:var(--white);border:var(--bd);padding:9px 16px;border-radius:999px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+.book{background:var(--white);border:var(--bd);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.cover{height:150px;display:grid;place-items:center;font-family:var(--head);font-size:2.6rem;border-bottom:var(--bd)}
+.info{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:1.15rem}
+.info small{opacity:.7}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.price{font-weight:700;font-size:1.15rem}
+.add{background:var(--lemon);border:var(--bd);border-radius:8px;padding:6px 12px;font-weight:700}
+.add:hover{background:var(--pink)}
+#none{display:none;padding:30px;border:var(--bd);border-radius:12px;background:var(--white)}
+.faq{display:grid;gap:14px;max-width:760px}
+details{background:var(--white);border:var(--bd);border-radius:10px;padding:16px 20px}
+summary{font-weight:700;cursor:pointer}
+details[open]{box-shadow:var(--shadow)}
+details p{margin-top:10px}
+.news{background:var(--blue);color:var(--white);border-top:var(--bd);border-bottom:var(--bd)}
+.news form{display:flex;flex-wrap:wrap;gap:12px;max-width:600px}
+.news input{flex:1;min-width:220px;padding:13px 14px;border:var(--bd);border-radius:10px;font:inherit}
+.news .btn{background:var(--lemon);color:var(--ink)}
+#msg{margin-top:12px;font-weight:700;min-height:1.6em}
+footer{padding:30px 20px;text-align:center;font-weight:500}
+#overlay{position:fixed;inset:0;background:rgba(20,18,58,.5);display:none;z-index:40}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--white);border-left:var(--bd);z-index:50;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#overlay.open{display:block}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:var(--bd);background:var(--lemon)}
+.dh h2{font-size:1.5rem}
+.close{background:var(--white);border:var(--bd);border-radius:8px;width:38px;height:38px;font-weight:700}
+#items{flex:1;overflow-y:auto;padding:16px;list-style:none;display:grid;gap:12px;align-content:start}
+#items li{border:var(--bd);border-radius:10px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:6px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);font-weight:700}
+.df{padding:18px;border-top:var(--bd)}
+.df .sum{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.df .btn{width:100%;text-align:center;margin-top:12px;cursor:pointer}
+.empty{text-align:center;padding:30px;opacity:.7}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stack{height:270px}
+  .links{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Dog-Ear Books</a>
+    <ul class="links"><li><a href="#shop">Shop</a></li><li><a href="#faq">FAQ</a></li><li><a href="#news">Newsletter</a></li></ul>
+    <button class="cartBtn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+  </div>
+</header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div><h1>Books worth <mark>folding</mark> a page for.</h1>
+    <p>An independent bookstore with hand-picked reads, secondhand finds and a reading corner that never closes before you finish the chapter.</p>
+    <a class="btn" href="#shop">Browse the shelf</a></div>
+  <div class="stack" aria-hidden="true"><div class="spine">Read Slowly</div><div class="spine">Night Trains</div><div class="spine">Small Worlds</div><div class="spine">The Last Map</div></div>
+</div></section>
+<section id="shop" style="background:var(--white);border-top:var(--bd);border-bottom:var(--bd)"><div class="wrap">
+  <h2 class="title">The shelf</h2>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search by title or author" aria-label="Search books">
+    <button class="chip" data-cat="All" aria-pressed="true">All</button><button class="chip" data-cat="Fiction" aria-pressed="false">Fiction</button><button class="chip" data-cat="Science" aria-pressed="false">Science</button><button class="chip" data-cat="Tech" aria-pressed="false">Tech</button><button class="chip" data-cat="Kids" aria-pressed="false">Kids</button>
+  </div><div class="grid" id="grid"></div><p id="none">No books match that search. Try a shorter title or another category.</p>
+</div></section>
+<section id="faq"><div class="wrap"><h2 class="title">Questions</h2><div class="faq">
+  <details><summary>Do you ship across India?</summary><p>Yes. Orders ship within two working days and arrive in 3 to 7 days. Delivery is free above ₹999.</p></details>
+  <details><summary>Can I return a book?</summary><p>Within 7 days if it is unread and undamaged. Secondhand books can be exchanged but not refunded.</p></details>
+  <details><summary>Do you buy used books?</summary><p>We do. Bring up to ten books to the store and we will quote you a price on the spot.</p></details>
+</div></div></section>
+<section class="news" id="news"><div class="wrap"><h2 class="title">One good book a week</h2>
+  <form id="form" novalidate><input id="email" type="email" placeholder="you@example.com" aria-label="Email address"><button class="btn" type="submit">Subscribe</button></form><p id="msg" role="status"></p>
+</div></section>
+</main>
+<footer>©️ <span id="year"></span> Dog-Ear Books · 24 Library Lane · Open daily 10 AM to 9 PM</footer>
+<div id="overlay"></div>
+<aside id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="dh"><h2>Your cart</h2><button class="close" id="closeCart" aria-label="Close cart">✕</button></div>
+  <ul id="items"></ul><div class="df">
+    <div class="sum"><span>Subtotal</span><span id="sub">₹0</span></div><div class="sum"><span>Delivery</span><span id="ship">₹0</span></div>
+    <div class="sum" style="font-size:1.25rem"><span>Total</span><span id="tot">₹0</span></div><button class="btn" id="checkout">Checkout</button>
+  </div>
+</aside>
+<script>
+const BOOKS = [
+  {id:1,t:'The Last Map',a:'Isha Rao',c:'Fiction',p:399,bg:'#ff8fb1',e:'Aa'},
+  {id:2,t:'Night Trains',a:'Dev Malhotra',c:'Fiction',p:349,bg:'#ffe45c',e:'Nt'},
+  {id:3,t:'Small Worlds',a:'Dr. Meera Nair',c:'Science',p:549,bg:'#9fe3c1',e:'Sw'},
+  {id:4,t:'How Stars Die',a:'Karan Joshi',c:'Science',p:499,bg:'#b8c4ff',e:'Hs'},
+  {id:5,t:'Clean Code Basics',a:'Arjun Mehta',c:'Tech',p:699,bg:'#ffd1a6',e:'Cc'},
+  {id:6,t:'Learn JS Today',a:'Sana Qureshi',c:'Tech',p:599,bg:'#e9e5ff',e:'Js'},
+  {id:7,t:'Pip the Penguin',a:'Rhea Das',c:'Kids',p:249,bg:'#ff8fb1',e:'Pp'},
+  {id:8,t:'The Moon Kitchen',a:'Tara Iyer',c:'Kids',p:279,bg:'#ffe45c',e:'Mk'}
+];
+const money=n=>'₹'+n.toLocaleString('en-IN');
+let cat='All',cart={};
+const grid=document.getElementById('grid'),none=document.getElementById('none');
+function render(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const list=BOOKS.filter(b=>(cat==='All'||b.c===cat)&&(b.t+' '+b.a).toLowerCase().includes(q));
+  grid.innerHTML=list.map(b=>`<article class="book"><div class="cover" style="background:${b.bg}" aria-hidden="true">${b.e}</div><div class="info"><h3>${b.t}</h3><small>${b.a} · ${b.c}</small><div class="row"><span class="price">${money(b.p)}</span><button class="add" data-id="${b.id}">Add to cart</button></div></div></article>`).join('');
+  none.style.display=list.length?'none':'block';
+}
+document.getElementById('search').addEventListener('input',render);
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  cat=ch.dataset.cat;
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===ch));
+  render();
+}));
+grid.addEventListener('click',e=>{
+  const btn=e.target.closest('.add');if(!btn)return;
+  const id=+btn.dataset.id;cart[id]=(cart[id]||0)+1;updateCart();openDrawer();
+});
+const items=document.getElementById('items');
+function updateCart(){
+  const ids=Object.keys(cart);let sub=0,count=0;
+  items.innerHTML=ids.length?ids.map(id=>{
+    const b=BOOKS.find(x=>x.id==id),q=cart[id];sub+=b.p*q;count+=q;
+    return `<li><div><strong>${b.t}</strong><br><small>${money(b.p)} each</small></div><strong>${money(b.p*q)}</strong><div class="qty"><button data-act="dec" data-id="${id}" aria-label="Remove one">−</button><span>${q}</span><button data-act="inc" data-id="${id}" aria-label="Add one">+</button></div></li>`;
+  }).join(''):'<li class="empty">Your cart is empty. Add a book from the shelf.</li>';
+  const ship=sub===0||sub>=999?0:60;
+  document.getElementById('count').textContent=count;document.getElementById('sub').textContent=money(sub);
+  document.getElementById('ship').textContent=ship?money(ship):'Free';document.getElementById('tot').textContent=money(sub+ship);
+}
+items.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.dataset.id;cart[id]+=b.dataset.act==='inc'?1:-1;
+  if(cart[id]<=0)delete cart[id];updateCart();
+});
+document.getElementById('checkout').addEventListener('click',()=>{
+  if(!Object.keys(cart).length)return alert('Add at least one book before checkout.');
+  alert('Order placed. Thank you for shopping at Dog-Ear Books!');cart={};updateCart();closeDrawer();
+});
+const drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay');
+function openDrawer(){drawer.classList.add('open');overlay.classList.add('open');drawer.setAttribute('aria-hidden','false')}
+function closeDrawer(){drawer.classList.remove('open');overlay.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
+document.getElementById('openCart').addEventListener('click',openDrawer);
+document.getElementById('closeCart').addEventListener('click',closeDrawer);
+overlay.addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();const em=document.getElementById('email'),msg=document.getElementById('msg');
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value)){msg.textContent='Subscribed. Check your inbox on Monday.';em.value=''}
+  else msg.textContent='Enter a valid email like you@example.com.';
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+render();updateCart();
+</script>
+</body>
+</html>
